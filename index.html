@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shri Anant Anath Ashram — Nathana, Bathinda</title>
+<meta name="description" content="Shri Anant Anath Ashram, Nathana (Bathinda) — a home for orphaned and destitute children. Support their care, education and future through your donation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand:#F6ECD9;
+    --cream:#FFFBF3;
+    --ink:#2B2118;
+    --ink-soft:#5A4C3E;
+    --marigold:#E7A032;
+    --marigold-deep:#C97D1E;
+    --teal:#123C3B;
+    --teal-soft:#1C4E4D;
+    --rani:#C13B72;
+    --line: rgba(43,33,24,0.12);
+    --shadow: 0 20px 50px -25px rgba(18,60,59,0.35);
+    --radius: 18px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--sand);
+    color:var(--ink);
+    font-family:'Mukta', sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+  }
+
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  ul{list-style:none;}
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline:3px solid var(--rani);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  /* ---------- Phulkari divider (signature element) ---------- */
+  .phulkari{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:0;
+    overflow:hidden;
+    width:100%;
+    line-height:0;
+  }
+  .phulkari svg{ flex-shrink:0; }
+
+  /* ---------- Nav ---------- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(246,236,217,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .navbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 32px;
+    max-width:1180px;
+    margin:0 auto;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .brand .mark{
+    width:42px; height:42px;
+    border-radius:50%;
+    background:conic-gradient(from 200deg, var(--marigold), var(--rani), var(--teal), var(--marigold));
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 4px 14px -4px rgba(43,33,24,0.4);
+  }
+  .brand .mark span{
+    width:30px; height:30px;
+    border-radius:50%;
+    background:var(--cream);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-weight:700; font-size:14px; color:var(--teal);
+  }
+  .brand-text{ display:flex; flex-direction:column; line-height:1.2;}
+  .brand-text .gur{ font-family:'Mukta',sans-serif; font-weight:700; font-size:15px; color:var(--teal);}
+  .brand-text .eng{ font-family:'Fraunces',serif; font-weight:600; font-size:13px; letter-spacing:0.04em; text-transform:uppercase; color:var(--ink-soft);}
+
+  nav.links{
+    display:flex;
+    align-items:center;
+    gap:32px;
+  }
+  nav.links a{
+    font-weight:600;
+    font-size:15px;
+    color:var(--ink-soft);
+    position:relative;
+    padding:4px 0;
+  }
+  nav.links a::after{
+    content:"";
+    position:absolute;
+    left:0; bottom:-2px;
+    width:0; height:2px;
+    background:var(--marigold-deep);
+    transition:width .25s ease;
+  }
+  nav.links a:hover::after{ width:100%; }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:12px 26px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:15px;
+    border:2px solid transparent;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    cursor:pointer;
+  }
+  .btn-primary{
+    background:var(--marigold-deep);
+    color:var(--cream);
+    box-shadow:0 10px 25px -10px rgba(201,125,30,0.7);
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 14px 30px -10px rgba(201,125,30,0.85);}
+  .btn-ghost{
+    border-color:var(--teal);
+    color:var(--teal);
+    background:transparent;
+  }
+  .btn-ghost:hover{ background:var(--teal); color:var(--cream); }
+
+  .nav-toggle{ display:none; background:none; border:none; font-size:26px; color:var(--teal); }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    padding:90px 32px 0;
+    background:
+      radial-gradient(ellipse at 15% 20%, rgba(231,160,50,0.25), transparent 55%),
+      radial-gradient(ellipse at 85% 0%, rgba(193,59,114,0.15), transparent 50%),
+      var(--sand);
+    overflow:hidden;
+  }
+  .hero-inner{
+    max-width:1180px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:56px;
+    align-items:center;
+    padding-bottom:70px;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--rani);
+    margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px; height:2px;
+    background:var(--rani);
+  }
+  .hero h1{
+    font-size:clamp(38px, 5.4vw, 62px);
+    line-height:1.08;
+    margin-bottom:22px;
+  }
+  .hero h1 .gur-line{
+    display:block;
+    font-size:0.52em;
+    color:var(--teal-soft);
+    font-weight:500;
+    margin-bottom:10px;
+  }
+  .hero p.lede{
+    font-size:19px;
+    color:var(--ink-soft);
+    max-width:520px;
+    margin-bottom:34px;
+  }
+  .hero-actions{ display:flex; gap:16px; flex-wrap:wrap; }
+
+  .hero-photo{
+    position:relative;
+    border-radius:24px;
+    overflow:hidden;
+    aspect-ratio:4/5;
+    box-shadow:var(--shadow);
+    border:6px solid var(--cream);
+  }
+  .hero-photo img{ width:100%; height:100%; object-fit:cover; }
+  .hero-photo .tag{
+    position:absolute;
+    left:18px; bottom:18px;
+    background:rgba(18,60,59,0.85);
+    color:var(--cream);
+    padding:10px 16px;
+    border-radius:12px;
+    font-size:13px;
+    font-weight:600;
+    backdrop-filter:blur(4px);
+  }
+
+  /* ---------- About ---------- */
+  .section{ padding:96px 0; }
+  .section-head{
+    max-width:640px;
+    margin-bottom:52px;
+  }
+  .section-head .eyebrow{ color:var(--marigold-deep); }
+  .section-head .eyebrow::before{ background:var(--marigold-deep); }
+  .section-head h2{ font-size:clamp(28px,3.4vw,40px); margin-bottom:16px; }
+  .section-head p{ color:var(--ink-soft); font-size:17px; }
+
+  .about-grid{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:60px;
+    align-items:center;
+  }
+  .about-photo{
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    aspect-ratio:1/1.05;
+  }
+  .about-photo img{ width:100%; height:100%; object-fit:cover; }
+  .about-text p{ color:var(--ink-soft); margin-bottom:18px; font-size:17px; }
+  .about-text p:first-of-type{ font-size:19px; color:var(--ink); font-weight:500; }
+
+  /* ---------- Stats band ---------- */
+  .stats-band{
+    background:var(--teal);
+    color:var(--cream);
+    padding:64px 0;
+  }
+  .stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:32px;
+    text-align:center;
+  }
+  .stat .num{
+    font-family:'Fraunces',serif;
+    font-size:clamp(34px,4vw,48px);
+    font-weight:700;
+    color:var(--marigold);
+    line-height:1;
+    margin-bottom:10px;
+  }
+  .stat .label{
+    font-size:14px;
+    letter-spacing:0.03em;
+    color:rgba(255,251,243,0.8);
+  }
+
+  /* ---------- Gallery ---------- */
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    grid-auto-rows:150px;
+    gap:14px;
+  }
+  .gallery-grid a{
+    display:block;
+    border-radius:14px;
+    overflow:hidden;
+    position:relative;
+  }
+  .gallery-grid img{
+    width:100%; height:100%; object-fit:cover;
+    transition:transform .5s ease;
+  }
+  .gallery-grid a:hover img{ transform:scale(1.07); }
+  .gallery-grid .g1{ grid-column:span 2; grid-row:span 2; }
+  .gallery-grid .g4{ grid-column:span 2; }
+  .gallery-grid .g6{ grid-row:span 2; }
+
+  /* ---------- Donate ---------- */
+  .donate-section{
+    padding:100px 0;
+    position:relative;
+  }
+  .donate-card{
+    background:var(--cream);
+    border-radius:28px;
+    box-shadow:var(--shadow);
+    padding:0;
+    overflow:hidden;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+  }
+  .donate-left{
+    background:linear-gradient(155deg, var(--teal) 0%, var(--teal-soft) 100%);
+    color:var(--cream);
+    padding:56px 48px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+  .donate-left .gur{ font-size:15px; color:var(--marigold); font-weight:700; margin-bottom:14px; letter-spacing:0.04em;}
+  .donate-left h2{ color:var(--cream); font-size:clamp(26px,3vw,34px); margin-bottom:18px; }
+  .donate-left p{ color:rgba(255,251,243,0.82); font-size:16px; }
+
+  .donate-right{
+    padding:56px 48px;
+  }
+  .donate-right h3{
+    font-size:20px;
+    margin-bottom:22px;
+    color:var(--ink);
+  }
+  .donate-item{
+    display:flex;
+    gap:16px;
+    padding:16px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .donate-item:last-child{ border-bottom:none; }
+  .donate-item .ic{
+    width:40px; height:40px;
+    border-radius:50%;
+    background:var(--sand);
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+    color:var(--marigold-deep);
+    font-weight:700;
+  }
+  .donate-item .info b{
+    display:block;
+    font-size:15px;
+    color:var(--ink);
+    margin-bottom:2px;
+  }
+  .donate-item .info span{
+    font-size:14px;
+    color:var(--ink-soft);
+  }
+  .donate-item .info .placeholder{
+    color:var(--rani);
+    font-style:italic;
+  }
+  .donate-cta{
+    margin-top:28px;
+  }
+
+  /* ---------- Contact / Footer ---------- */
+  .contact-band{
+    background:var(--ink);
+    color:var(--cream);
+    padding:80px 0 0;
+  }
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1.2fr 1fr 1fr;
+    gap:48px;
+    padding-bottom:56px;
+    border-bottom:1px solid rgba(255,251,243,0.12);
+  }
+  .contact-grid h4{
+    font-family:'Fraunces',serif;
+    font-size:18px;
+    margin-bottom:18px;
+    color:var(--marigold);
+  }
+  .contact-grid p, .contact-grid li{
+    color:rgba(255,251,243,0.75);
+    font-size:15px;
+    margin-bottom:10px;
+  }
+  .contact-grid a{ color:rgba(255,251,243,0.9); }
+  .contact-grid a:hover{ color:var(--marigold); }
+
+  .footer-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:24px 0;
+    font-size:13px;
+    color:rgba(255,251,243,0.55);
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  /* ---------- Reveal animation ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+    html{ scroll-behavior:auto; }
+    .gallery-grid a:hover img{ transform:none; }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:900px){
+    .hero-inner{ grid-template-columns:1fr; }
+    .hero-photo{ order:-1; max-width:420px; margin:0 auto; }
+    .about-grid{ grid-template-columns:1fr; }
+    .about-photo{ max-width:420px; margin:0 auto; }
+    .stats-grid{ grid-template-columns:repeat(2,1fr); }
+    .gallery-grid{ grid-template-columns:repeat(2,1fr); grid-auto-rows:140px;}
+    .gallery-grid .g1{ grid-column:span 2; grid-row:span 1; }
+    .donate-card{ grid-template-columns:1fr; }
+    .contact-grid{ grid-template-columns:1fr; }
+  }
+  @media (max-width:760px){
+    nav.links{
+      position:fixed; top:73px; left:0; right:0;
+      background:var(--cream);
+      flex-direction:column;
+      align-items:flex-start;
+      padding:24px 32px;
+      gap:18px;
+      border-bottom:1px solid var(--line);
+      transform:translateY(-130%);
+      transition:transform .3s ease;
+    }
+    nav.links.open{ transform:translateY(0); }
+    .nav-toggle{ display:block; }
+    .navbar .btn-primary{ display:none; }
+    nav.links .btn-primary{ display:inline-flex; margin-top:6px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="navbar">
+    <a href="#top" class="brand">
+      <span class="mark"><span>SA</span></span>
+      <span class="brand-text">
+        <span class="gur">ਸ਼੍ਰੀ ਅਨੰਤ ਅਨਾਥ ਆਸ਼ਰਮ</span>
+        <span class="eng">Nathana · Bathinda</span>
+      </span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('nav.links').classList.toggle('open')">☰</button>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#children">Our Children</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+      <a href="#donate" class="btn btn-primary">Donate Now</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="reveal in">
+        <div class="eyebrow">A home in Nathana, Bathinda</div>
+        <h1>
+          <span class="gur-line">ਹਰ ਬੱਚੇ ਨੂੰ ਇੱਕ ਘਰ, ਇੱਕ ਪਰਿਵਾਰ</span>
+          Every child deserves a home that loves them back.
+        </h1>
+        <p class="lede">Shri Anant Anath Ashram shelters orphaned and destitute children in Nathana, giving them food, education and a family that stays — built entirely on the care of people like you.</p>
+        <div class="hero-actions">
+          <a href="#donate" class="btn btn-primary">Support a Child</a>
+          <a href="#about" class="btn btn-ghost">Learn Our Story</a>
+        </div>
+      </div>
+      <div class="hero-photo reveal in">
+        <!-- Replace with your own photo: images/hero.jpg -->
+        <img src="images/hero.jpg" alt="Children at Shri Anant Anath Ashram, Nathana">
+        <div class="tag">Nathana, Bathinda · Punjab</div>
+      </div>
+    </div>
+
+    <div class="phulkari" aria-hidden="true">
+      <svg viewBox="0 0 1200 40" width="100%" height="40" preserveAspectRatio="none">
+        <defs>
+          <pattern id="phulkariPattern" width="60" height="40" patternUnits="userSpaceOnUse">
+            <rect width="60" height="40" fill="#F6ECD9"/>
+            <rect x="20" y="10" width="20" height="20" fill="#E7A032" transform="rotate(45 30 20)"/>
+            <rect x="27" y="17" width="6" height="6" fill="#C13B72" transform="rotate(45 30 20)"/>
+            <circle cx="0" cy="20" r="3" fill="#123C3B"/>
+            <circle cx="60" cy="20" r="3" fill="#123C3B"/>
+          </pattern>
+        </defs>
+        <rect width="1200" height="40" fill="url(#phulkariPattern)"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-photo reveal">
+          <!-- Replace with your own photo: images/about.jpg -->
+          <img src="images/about.jpg" alt="A courtyard moment at the ashram">
+        </div>
+        <div class="about-text reveal">
+          <div class="eyebrow" style="color:var(--marigold-deep)"><span style="width:26px;height:2px;background:var(--marigold-deep);display:inline-block;"></span>Our Story</div>
+          <h2 style="margin-bottom:20px;">A house built one kindness at a time</h2>
+          <p>Shri Anant Anath Ashram sits in Nathana, a small town in Bathinda district — and inside it, a household of children who arrived with nothing and found something to hold on to.</p>
+          <p>They rise together, study together, and sleep under one roof every night — not because the state provided it, but because ordinary people chose to. The ashram runs entirely on donations: no child here goes without a meal, a school bag or a bed, because someone, somewhere, decided that was worth giving toward.</p>
+          <p>We're not asking you to fix everything. Just to hold up one corner of it with us.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-band" id="children">
+    <div class="wrap">
+      <div class="stats-grid">
+        <div class="stat reveal">
+          <div class="num">100+</div>
+          <div class="label">Children sheltered &amp; cared for</div>
+        </div>
+        <div class="stat reveal">
+          <div class="num">3×</div>
+          <div class="label">Meals served, every single day</div>
+        </div>
+        <div class="stat reveal">
+          <div class="num">24/7</div>
+          <div class="label">Care, supervision &amp; support</div>
+        </div>
+        <div class="stat reveal">
+          <div class="num">100%</div>
+          <div class="label">Funded by donations like yours</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section" id="gallery">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Inside the Ashram</div>
+        <h2>Everyday moments</h2>
+        <p>A glimpse of life at Shri Anant Anath Ashram — replace these with your own photographs.</p>
+      </div>
+      <div class="gallery-grid reveal">
+        <a href="#" class="g1"><img src="images/gallery-1.jpg" alt="Ashram gallery photo 1"></a>
+        <a href="#" class="g2"><img src="images/gallery-2.jpg" alt="Ashram gallery photo 2"></a>
+        <a href="#" class="g3"><img src="images/gallery-3.jpg" alt="Ashram gallery photo 3"></a>
+        <a href="#" class="g4"><img src="images/gallery-4.jpg" alt="Ashram gallery photo 4"></a>
+        <a href="#" class="g5"><img src="images/gallery-5.jpg" alt="Ashram gallery photo 5"></a>
+        <a href="#" class="g6"><img src="images/gallery-6.jpg" alt="Ashram gallery photo 6"></a>
+        <a href="#" class="g7"><img src="images/gallery-7.jpg" alt="Ashram gallery photo 7"></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DONATE -->
+  <section class="donate-section" id="donate">
+    <div class="wrap">
+      <div class="donate-card reveal">
+        <div class="donate-left">
+          <div class="gur">ਦਾਨ ਕਰੋ</div>
+          <h2>Your donation becomes their next meal, book or bed.</h2>
+          <p>Every contribution — big or small — goes directly toward feeding, sheltering and educating the children of Shri Anant Anath Ashram.</p>
+        </div>
+        <div class="donate-right">
+          <h3>Ways to reach us</h3>
+          <div class="donate-item">
+            <div class="ic">☎</div>
+            <div class="info"><b>Phone</b><span class="placeholder">[Add contact number]</span></div>
+          </div>
+          <div class="donate-item">
+            <div class="ic">✉</div>
+            <div class="info"><b>Email</b><span class="placeholder">[Add email address]</span></div>
+          </div>
+          <div class="donate-item">
+            <div class="ic">🏦</div>
+            <div class="info"><b>Bank / UPI details</b><span class="placeholder">[Add account &amp; UPI details]</span></div>
+          </div>
+          <div class="donate-item">
+            <div class="ic">📍</div>
+            <div class="info"><b>Visit us</b><span>Shri Anant Anath Ashram, Nathana, District Bathinda, Punjab</span></div>
+          </div>
+          <div class="donate-cta">
+            <a href="tel:" class="btn btn-primary" style="width:100%; justify-content:center;">Contact Us to Donate</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="contact-band" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <h4>Shri Anant Anath Ashram</h4>
+        <p>Nathana, District Bathinda, Punjab. A home for orphaned and destitute children, run entirely through community support.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#donate">Donate</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get in Touch</h4>
+        <ul>
+          <li>Phone: <span class="placeholder" style="color:var(--marigold)">[Add number]</span></li>
+          <li>Email: <span class="placeholder" style="color:var(--marigold)">[Add email]</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Shri Anant Anath Ashram, Nathana. All rights reserved.</span>
+      <span>Made with care, for the children.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav auto-close on link click
+  document.querySelectorAll('nav.links a').forEach(a=>{
+    a.addEventListener('click', ()=> document.querySelector('nav.links').classList.remove('open'));
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal:not(.in)');
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.15});
+    revealEls.forEach(el=>io.observe(el));
+  } else {
+    revealEls.forEach(el=>el.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
